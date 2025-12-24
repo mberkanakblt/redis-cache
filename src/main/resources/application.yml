@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: redis-cache
+  info:
+    build:
+      creator: Mehmet Berkan Akbulut
+  datasource:
+    url: jdbc:postgresql://localhost:5432/redis_cache
+    username: postgres
+    password: root
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: false
+    hibernate:
+      ddl-auto: update
+  data:
+    redis:
+      host: redis
+      port: 6379
+      timeout: 10000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-wait: -1ms
+          max-idle: 8
+
+  cache:
+    type: redis
+    redis:
+      time-to-live: 30
+      cache-null-values: false
+server:
+  port: 8080
